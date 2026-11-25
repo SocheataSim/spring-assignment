@@ -41,7 +41,7 @@ public class CustomExceptionHandling {
                 .forEach(fieldError->
                         errors.add(
                               FieldErrorResponse.builder()
-                                      .field(fieldError.getField())
+                                        .field(fieldError.getField())
                                       .message(fieldError.getDefaultMessage())
                                       .build()
                         ));

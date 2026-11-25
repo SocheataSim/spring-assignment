@@ -16,14 +16,14 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "employees") //optional like define name, like all name is database is plural and lowercase
+@Table(name = "employees") //optional like define name, like all names in database is plural and lowercase
 
 public class Employee {
 
 //    private static int nextId = 3;
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY) //standard one
-    private Integer id;
+    @GeneratedValue(strategy = GenerationType.UUID) //standard one
+    private String id;
 
     @Column(nullable = false)
     private String name;
@@ -44,6 +44,13 @@ public class Employee {
     private LocalDate hireDate;
 
     private Boolean isActive;
+
+    @ManyToOne
+    @JoinColumn(
+            name = "department_id",
+            referencedColumnName = "id"
+    )
+    private Department department;
 
 //    public Employee(String name, String email, BigDecimal salary, LocalDate hireDate) {
 //        this.id = nextId++;

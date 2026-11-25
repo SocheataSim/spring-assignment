@@ -1,13 +1,12 @@
 package co.istad.restfulemployeeapi.controller;
 
-import co.istad.restfulemployeeapi.dto.CreateEmployeeRequest;
-import co.istad.restfulemployeeapi.dto.EmployeeResponse;
-import co.istad.restfulemployeeapi.dto.PatchEmployeeRequest;
-import co.istad.restfulemployeeapi.dto.UpdateEmployeeRequest;
+import co.istad.restfulemployeeapi.dto.employee.*;
 import co.istad.restfulemployeeapi.service.EmployeeService;
-import io.swagger.v3.oas.models.security.SecurityScheme;
+import co.istad.restfulemployeeapi.utils.PageResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,14 +19,18 @@ public class EmployeeController {
 
     private final EmployeeService service;
 
+
     @GetMapping
-    public List<EmployeeResponse> getAllEmployees() {
-        return service.getAll();
+    public PageResponse<EmployeeResponse> getAllEmployees(
+            @RequestParam(required = false, defaultValue = "0") int page,
+            @RequestParam(required = false, defaultValue = "8") int size
+    ) {
+        return service.getAllWithPage(page, size);
     }
 
-    @GetMapping("/{id}")
-    public EmployeeResponse getEmployeeById(@PathVariable Integer id) {
-        return service.getEmployeeById(id);
+    @GetMapping("/{employeeId}")
+    public EmployeeResponse getEmployeeById(@PathVariable String employeeId) {
+        return service.getEmployeeById(employeeId);
     }
 
     @PostMapping
@@ -38,27 +41,49 @@ public class EmployeeController {
         return service.createEmployee(createRequest);
     }
 
+    @PostMapping("/bulkCreate")
+    @ResponseStatus(HttpStatus.CREATED)
+    public EmployeeResponse bulkCreate(
+            @Valid @RequestBody List<CreateEmployeeRequest> createRequest
+    ) {
+        return service.bulkCreate(createRequest);
+    }
+
     @PutMapping("/{id}")
-    public EmployeeResponse updateEmployeeById(@PathVariable Integer id,
+    public EmployeeResponse updateEmployeeById(@PathVariable String id,
                                                @Valid @RequestBody UpdateEmployeeRequest updateEmployeeRequest){
         return service.updateEmployeeById(id,updateEmployeeRequest);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteEmployeeById(@PathVariable Integer id){
+    public void deleteEmployeeById(@PathVariable String id){
         service.deleteEmployeeById(id);
     }
 
     @GetMapping("/search")
-    public List<EmployeeResponse> searchEmployeeByName(@RequestParam String name){
-        return service.searchEmployeeByName(name);
+    public List<EmployeeResponse> searchEmployees(@RequestParam String keyword) {
+        return service.searchEmployees(keyword);
     }
 
     @PatchMapping("/{id}")
     public EmployeeResponse patchEmployeeRequest(
-            @PathVariable Integer id,@Valid @RequestBody PatchEmployeeRequest patchEmployeeRequest){
+            @PathVariable String id,@Valid @RequestBody PatchEmployeeRequest patchEmployeeRequest){
         return service.patchEmployeeById(id,patchEmployeeRequest);
+    }
+
+    @PutMapping("/{id}/status") ///status?isActive=false
+    public void updateEmployeeStatus(@PathVariable String id,
+                                     @RequestParam Boolean isActive){
+        service.updateEmployeeStatus(id,isActive);
+    }
+
+    @PatchMapping("/{employeeId}/transfer")
+    public EmployeeResponse transferEmployee(
+            @PathVariable String employeeId,
+            @Valid @RequestBody TransferEmployeeRequest request
+            ){
+        return service.transferEmployee(employeeId, request);
     }
 
 }

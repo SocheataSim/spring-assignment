@@ -1,9 +1,9 @@
 package co.istad.restfulemployeeapi.service;
 
-import co.istad.restfulemployeeapi.dto.CreateEmployeeRequest;
-import co.istad.restfulemployeeapi.dto.EmployeeResponse;
-import co.istad.restfulemployeeapi.dto.PatchEmployeeRequest;
-import co.istad.restfulemployeeapi.dto.UpdateEmployeeRequest;
+import co.istad.restfulemployeeapi.dto.employee.*;
+import co.istad.restfulemployeeapi.utils.PageResponse;
+import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
 
 import java.util.List;
 
@@ -11,15 +11,23 @@ public interface EmployeeService {
 
     // CRUD: Create, Read, Update, Delete
     List<EmployeeResponse> getAll();
-    EmployeeResponse getEmployeeById(Integer id);
+    EmployeeResponse getEmployeeById(String id);
 
     EmployeeResponse createEmployee(CreateEmployeeRequest employeeRequest);
 
-    EmployeeResponse updateEmployeeById(Integer id, UpdateEmployeeRequest updateEmployeeRequest);
+    EmployeeResponse updateEmployeeById(String id, UpdateEmployeeRequest updateEmployeeRequest);
 
-    void deleteEmployeeById(Integer id);
+    void deleteEmployeeById(String id);
 
-    List<EmployeeResponse> searchEmployeeByName(String name);
+    List<EmployeeResponse> searchEmployees(String keyword);
 
-    EmployeeResponse patchEmployeeById(Integer id, PatchEmployeeRequest patchEmployeeRequest);
+    EmployeeResponse patchEmployeeById(String id, PatchEmployeeRequest patchEmployeeRequest);
+
+    void updateEmployeeStatus(String id, Boolean status);
+
+    EmployeeResponse bulkCreate(@Valid List<CreateEmployeeRequest> createRequest);
+
+    PageResponse<EmployeeResponse> getAllWithPage(int page, int size);
+
+    EmployeeResponse transferEmployee(String employeeId, TransferEmployeeRequest request);
 }

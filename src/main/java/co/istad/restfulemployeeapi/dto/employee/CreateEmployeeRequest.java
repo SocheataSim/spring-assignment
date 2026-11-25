@@ -1,4 +1,4 @@
-package co.istad.restfulemployeeapi.dto;
+package co.istad.restfulemployeeapi.dto.employee;
 
 import jakarta.validation.constraints.*;
 
@@ -22,7 +22,11 @@ public record CreateEmployeeRequest(
 //        @NotBlank(message = "Hire date is required\n Format: YYYY-MM-DD")
         @NotNull(message = "Hire Date is required")
         @PastOrPresent(message = "Hire date can't be in the future")
-        LocalDate hireDate
+        LocalDate hireDate,
+
+        @NotBlank(message = "Department id is required")
+        String departmentId
+
 
 ) {
 }
