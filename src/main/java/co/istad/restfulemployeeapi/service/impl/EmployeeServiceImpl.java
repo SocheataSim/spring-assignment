@@ -17,6 +17,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -29,6 +30,26 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     private final DepartmentRepository departmentRepository;
     private final EmployeeMapper employeeMapper;
+
+    @Override
+    public PageResponse<EmployeeResponse> findActiveHighEarner(BigDecimal salary, int page, int size) {
+        if(page < 0 || size <0){
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Insufficient page request"
+            );
+        }
+        Pageable pageable = PageRequest.of(page, size);
+        Page<Employee> employees = repository.findActiveHighEarner(salary, pageable);
+        return PageResponse.<EmployeeResponse>builder()
+                .content(employees.map(employeeMapper::toResponse).toList())
+                .size(employees.getSize())
+                .totalPages(employees.getTotalPages())
+                .pageNumber(page)
+                .totalElements(employees.getTotalElements())
+                .build();
+
+    }
 
     @Override
     public List<EmployeeResponse> getAll() {
@@ -219,7 +240,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 
 //        return employees.map(employeeMapper::toResponse);
         //build that page response object
-        return PageResponse.<EmployeeResponse>builder()
+        return PageResponse.<                       EmployeeResponse>builder()
                 .content(employees.getContent().stream().map(employeeMapper::toResponse).toList())
                 .pageNumber(employees.getNumber())
                 .size(employees.getSize())

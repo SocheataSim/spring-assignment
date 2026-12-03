@@ -1,5 +1,6 @@
 package co.istad.restfulemployeeapi.controller;
 
+import co.istad.restfulemployeeapi.domain.Employee;
 import co.istad.restfulemployeeapi.dto.employee.*;
 import co.istad.restfulemployeeapi.service.EmployeeService;
 import co.istad.restfulemployeeapi.utils.PageResponse;
@@ -10,6 +11,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -18,6 +20,15 @@ import java.util.List;
 public class EmployeeController {
 
     private final EmployeeService service;
+
+    @GetMapping("/search")
+    public PageResponse<EmployeeResponse> findActiveHighEarner(
+            @RequestParam("salary") BigDecimal salary,
+            @RequestParam(defaultValue = "0", required = false) int page,
+            @RequestParam(defaultValue = "8", required = false) int size
+            ) {
+        return service.findActiveHighEarner(salary, page, size);
+    }
 
 
     @GetMapping
@@ -61,7 +72,7 @@ public class EmployeeController {
         service.deleteEmployeeById(id);
     }
 
-    @GetMapping("/search")
+    @GetMapping("/searchs")
     public List<EmployeeResponse> searchEmployees(@RequestParam String keyword) {
         return service.searchEmployees(keyword);
     }

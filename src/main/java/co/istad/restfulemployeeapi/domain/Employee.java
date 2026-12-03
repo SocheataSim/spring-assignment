@@ -10,6 +10,7 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 
 @Getter
 @Setter
@@ -17,7 +18,13 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @Entity
 @Table(name = "employees") //optional like define name, like all names in database is plural and lowercase
-
+@NamedQuery(
+        name= "Employee.findActiveHighEarner",
+        query= """
+                select e from Employee e where e.isActive = true
+                and e.salary >:salary
+               """
+)
 public class Employee {
 
 //    private static int nextId = 3;
@@ -30,6 +37,9 @@ public class Employee {
 
     @Column(nullable = false, unique = true)
     private String email;
+
+    private String profileUrl;
+
 
     @Column(
             nullable = false,
@@ -44,6 +54,10 @@ public class Employee {
     private LocalDate hireDate;
 
     private Boolean isActive;
+
+    private String thumbnail;
+
+    private List<String> images;
 
     @ManyToOne
     @JoinColumn(

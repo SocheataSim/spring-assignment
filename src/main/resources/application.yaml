@@ -1,6 +1,11 @@
 spring:
   application:
     name: employee-api
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 25MB #upload multiple file at the time
   datasource:
     url: jdbc:postgresql://localhost:5555/employee_db
     username: employee_user
@@ -10,6 +15,11 @@ spring:
       ddl-auto: update #drop the table when we stop running the application, during development, test util our table is like what we want
     show-sql: true
     #show generated sql in log
+
+media:
+  location: /JavaProgramming/employee-restful-api/uploads #absolute path
+  client-url: /media
+  base-url: http://localhost:8888
 
 server:
   port: 8888

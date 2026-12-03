@@ -9,6 +9,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
@@ -20,6 +21,8 @@ public interface EmployeeRepository extends JpaRepository<Employee, String> {
     //FROM users u1_0
     //WHERE u1_0.email = ?
     //FETCH FIRST 1 ROWS ONLY;
+
+    Page<Employee> findActiveHighEarner(BigDecimal salary, Pageable pageable);
 
     List<Employee> findAllByNameContainingIgnoreCaseOrEmailContainingIgnoreCase(
             String name, String email);

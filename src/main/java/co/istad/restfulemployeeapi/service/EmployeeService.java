@@ -1,13 +1,17 @@
 package co.istad.restfulemployeeapi.service;
 
+import co.istad.restfulemployeeapi.domain.Employee;
 import co.istad.restfulemployeeapi.dto.employee.*;
 import co.istad.restfulemployeeapi.utils.PageResponse;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public interface EmployeeService {
+
+    PageResponse<EmployeeResponse> findActiveHighEarner(BigDecimal salary,int page,int size);
 
     // CRUD: Create, Read, Update, Delete
     List<EmployeeResponse> getAll();
